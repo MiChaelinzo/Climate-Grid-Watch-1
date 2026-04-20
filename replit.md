@@ -16,6 +16,12 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+- **API Server** (`artifacts/api-server`) — shared Express API mounted at `/api`.
+- **Climate Energy Watch** (`artifacts/climate-energy-watch`) — data visualization dashboard at `/` for climate risk, grid stress, renewable share, carbon intensity, air quality, regional profiles, and stress events. The dashboard uses generated API hooks backed by `/api/climate-energy/*` endpoints and seeded operational scenario data aligned to NOAA/EIA/EPA concepts until live agency credentials/endpoints are connected.
+- **Canvas** (`artifacts/mockup-sandbox`) — design/mockup sandbox at `/__mockup`.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

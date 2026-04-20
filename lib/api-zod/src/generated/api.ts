@@ -14,3 +14,84 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns headline KPIs, regional risk scores, and source notes for the dashboard.
+ * @summary Climate energy overview
+ */
+export const GetClimateEnergyOverviewResponse = zod.object({
+  generatedAt: zod.string(),
+  dataWindow: zod.string(),
+  riskNarrative: zod.string(),
+  metrics: zod.array(
+    zod.object({
+      id: zod.string(),
+      label: zod.string(),
+      value: zod.number(),
+      displayValue: zod.string(),
+      unit: zod.string(),
+      change: zod.number(),
+      trend: zod.enum(["up", "down", "flat"]),
+      status: zod.enum(["normal", "elevated", "severe", "improving"]),
+      detail: zod.string(),
+    }),
+  ),
+  sourceNotes: zod.array(zod.string()),
+});
+
+/**
+ * Returns daily climate, grid, air quality, and emissions trend points.
+ * @summary Climate energy trend series
+ */
+export const GetClimateEnergyTrendsResponseItem = zod.object({
+  date: zod.string(),
+  heatIndex: zod.number(),
+  demandGw: zod.number(),
+  renewableShare: zod.number(),
+  reserveMargin: zod.number(),
+  co2Intensity: zod.number(),
+  aqi: zod.number(),
+  ozonePpb: zod.number(),
+});
+export const GetClimateEnergyTrendsResponse = zod.array(
+  GetClimateEnergyTrendsResponseItem,
+);
+
+/**
+ * Returns region-level reliability, renewable, emissions, and air quality indicators.
+ * @summary Regional climate energy profiles
+ */
+export const GetClimateEnergyRegionsResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  weatherRisk: zod.number(),
+  gridStress: zod.number(),
+  renewableShare: zod.number(),
+  reserveMargin: zod.number(),
+  emissionsIntensity: zod.number(),
+  aqi: zod.number(),
+  primaryDriver: zod.string(),
+  recommendation: zod.string(),
+});
+export const GetClimateEnergyRegionsResponse = zod.array(
+  GetClimateEnergyRegionsResponseItem,
+);
+
+/**
+ * Returns notable weather, grid stress, air quality, and emissions attribution events.
+ * @summary Stress events
+ */
+export const GetClimateEnergyEventsResponseItem = zod.object({
+  id: zod.string(),
+  date: zod.string(),
+  region: zod.string(),
+  category: zod.enum(["weather", "grid", "air", "emissions"]),
+  severity: zod.enum(["watch", "warning", "critical"]),
+  title: zod.string(),
+  description: zod.string(),
+  attributedLoadGw: zod.number(),
+  affectedPopulationMillions: zod.number(),
+});
+export const GetClimateEnergyEventsResponse = zod.array(
+  GetClimateEnergyEventsResponseItem,
+);

@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: climate-energy
+    description: Climate and energy dashboard operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,64 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /climate-energy/overview:
+    get:
+      operationId: getClimateEnergyOverview
+      tags: [climate-energy]
+      summary: Climate energy overview
+      description: Returns headline KPIs, regional risk scores, and source notes for the dashboard.
+      responses:
+        "200":
+          description: Overview data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClimateEnergyOverview"
+  /climate-energy/trends:
+    get:
+      operationId: getClimateEnergyTrends
+      tags: [climate-energy]
+      summary: Climate energy trend series
+      description: Returns daily climate, grid, air quality, and emissions trend points.
+      responses:
+        "200":
+          description: Trend data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClimateEnergyTrendPoint"
+  /climate-energy/regions:
+    get:
+      operationId: getClimateEnergyRegions
+      tags: [climate-energy]
+      summary: Regional climate energy profiles
+      description: Returns region-level reliability, renewable, emissions, and air quality indicators.
+      responses:
+        "200":
+          description: Regional profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClimateEnergyRegion"
+  /climate-energy/events:
+    get:
+      operationId: getClimateEnergyEvents
+      tags: [climate-energy]
+      summary: Stress events
+      description: Returns notable weather, grid stress, air quality, and emissions attribution events.
+      responses:
+        "200":
+          description: Event list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClimateEnergyEvent"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +93,113 @@ components:
           type: string
       required:
         - status
-
+    ClimateEnergyMetric:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        value:
+          type: number
+        displayValue:
+          type: string
+        unit:
+          type: string
+        change:
+          type: number
+        trend:
+          type: string
+          enum: [up, down, flat]
+        status:
+          type: string
+          enum: [normal, elevated, severe, improving]
+        detail:
+          type: string
+      required: [id, label, value, displayValue, unit, change, trend, status, detail]
+    ClimateEnergyOverview:
+      type: object
+      properties:
+        generatedAt:
+          type: string
+        dataWindow:
+          type: string
+        riskNarrative:
+          type: string
+        metrics:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClimateEnergyMetric"
+        sourceNotes:
+          type: array
+          items:
+            type: string
+      required: [generatedAt, dataWindow, riskNarrative, metrics, sourceNotes]
+    ClimateEnergyTrendPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        heatIndex:
+          type: number
+        demandGw:
+          type: number
+        renewableShare:
+          type: number
+        reserveMargin:
+          type: number
+        co2Intensity:
+          type: number
+        aqi:
+          type: number
+        ozonePpb:
+          type: number
+      required: [date, heatIndex, demandGw, renewableShare, reserveMargin, co2Intensity, aqi, ozonePpb]
+    ClimateEnergyRegion:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        weatherRisk:
+          type: number
+        gridStress:
+          type: number
+        renewableShare:
+          type: number
+        reserveMargin:
+          type: number
+        emissionsIntensity:
+          type: number
+        aqi:
+          type: number
+        primaryDriver:
+          type: string
+        recommendation:
+          type: string
+      required: [id, name, weatherRisk, gridStress, renewableShare, reserveMargin, emissionsIntensity, aqi, primaryDriver, recommendation]
+    ClimateEnergyEvent:
+      type: object
+      properties:
+        id:
+          type: string
+        date:
+          type: string
+        region:
+          type: string
+        category:
+          type: string
+          enum: [weather, grid, air, emissions]
+        severity:
+          type: string
+          enum: [watch, warning, critical]
+        title:
+          type: string
+        description:
+          type: string
+        attributedLoadGw:
+          type: number
+        affectedPopulationMillions:
+          type: number
+      required: [id, date, region, category, severity, title, description, attributedLoadGw, affectedPopulationMillions]

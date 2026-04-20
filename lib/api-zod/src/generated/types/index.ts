@@ -6,4 +6,13 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./climateEnergyEvent";
+export * from "./climateEnergyEventCategory";
+export * from "./climateEnergyEventSeverity";
+export * from "./climateEnergyMetric";
+export * from "./climateEnergyMetricStatus";
+export * from "./climateEnergyMetricTrend";
+export * from "./climateEnergyOverview";
+export * from "./climateEnergyRegion";
+export * from "./climateEnergyTrendPoint";
 export * from "./healthStatus";

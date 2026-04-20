@@ -13,7 +13,13 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ClimateEnergyEvent,
+  ClimateEnergyOverview,
+  ClimateEnergyRegion,
+  ClimateEnergyTrendPoint,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +98,317 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns headline KPIs, regional risk scores, and source notes for the dashboard.
+ * @summary Climate energy overview
+ */
+export const getGetClimateEnergyOverviewUrl = () => {
+  return `/api/climate-energy/overview`;
+};
+
+export const getClimateEnergyOverview = async (
+  options?: RequestInit,
+): Promise<ClimateEnergyOverview> => {
+  return customFetch<ClimateEnergyOverview>(getGetClimateEnergyOverviewUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetClimateEnergyOverviewQueryKey = () => {
+  return [`/api/climate-energy/overview`] as const;
+};
+
+export const getGetClimateEnergyOverviewQueryOptions = <
+  TData = Awaited<ReturnType<typeof getClimateEnergyOverview>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyOverview>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetClimateEnergyOverviewQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getClimateEnergyOverview>>
+  > = ({ signal }) => getClimateEnergyOverview({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyOverview>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetClimateEnergyOverviewQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getClimateEnergyOverview>>
+>;
+export type GetClimateEnergyOverviewQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Climate energy overview
+ */
+
+export function useGetClimateEnergyOverview<
+  TData = Awaited<ReturnType<typeof getClimateEnergyOverview>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyOverview>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetClimateEnergyOverviewQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns daily climate, grid, air quality, and emissions trend points.
+ * @summary Climate energy trend series
+ */
+export const getGetClimateEnergyTrendsUrl = () => {
+  return `/api/climate-energy/trends`;
+};
+
+export const getClimateEnergyTrends = async (
+  options?: RequestInit,
+): Promise<ClimateEnergyTrendPoint[]> => {
+  return customFetch<ClimateEnergyTrendPoint[]>(
+    getGetClimateEnergyTrendsUrl(),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getGetClimateEnergyTrendsQueryKey = () => {
+  return [`/api/climate-energy/trends`] as const;
+};
+
+export const getGetClimateEnergyTrendsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getClimateEnergyTrends>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyTrends>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetClimateEnergyTrendsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getClimateEnergyTrends>>
+  > = ({ signal }) => getClimateEnergyTrends({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyTrends>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetClimateEnergyTrendsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getClimateEnergyTrends>>
+>;
+export type GetClimateEnergyTrendsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Climate energy trend series
+ */
+
+export function useGetClimateEnergyTrends<
+  TData = Awaited<ReturnType<typeof getClimateEnergyTrends>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyTrends>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetClimateEnergyTrendsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns region-level reliability, renewable, emissions, and air quality indicators.
+ * @summary Regional climate energy profiles
+ */
+export const getGetClimateEnergyRegionsUrl = () => {
+  return `/api/climate-energy/regions`;
+};
+
+export const getClimateEnergyRegions = async (
+  options?: RequestInit,
+): Promise<ClimateEnergyRegion[]> => {
+  return customFetch<ClimateEnergyRegion[]>(getGetClimateEnergyRegionsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetClimateEnergyRegionsQueryKey = () => {
+  return [`/api/climate-energy/regions`] as const;
+};
+
+export const getGetClimateEnergyRegionsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getClimateEnergyRegions>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyRegions>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetClimateEnergyRegionsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getClimateEnergyRegions>>
+  > = ({ signal }) => getClimateEnergyRegions({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyRegions>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetClimateEnergyRegionsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getClimateEnergyRegions>>
+>;
+export type GetClimateEnergyRegionsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Regional climate energy profiles
+ */
+
+export function useGetClimateEnergyRegions<
+  TData = Awaited<ReturnType<typeof getClimateEnergyRegions>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyRegions>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetClimateEnergyRegionsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns notable weather, grid stress, air quality, and emissions attribution events.
+ * @summary Stress events
+ */
+export const getGetClimateEnergyEventsUrl = () => {
+  return `/api/climate-energy/events`;
+};
+
+export const getClimateEnergyEvents = async (
+  options?: RequestInit,
+): Promise<ClimateEnergyEvent[]> => {
+  return customFetch<ClimateEnergyEvent[]>(getGetClimateEnergyEventsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetClimateEnergyEventsQueryKey = () => {
+  return [`/api/climate-energy/events`] as const;
+};
+
+export const getGetClimateEnergyEventsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getClimateEnergyEvents>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyEvents>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetClimateEnergyEventsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getClimateEnergyEvents>>
+  > = ({ signal }) => getClimateEnergyEvents({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyEvents>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetClimateEnergyEventsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getClimateEnergyEvents>>
+>;
+export type GetClimateEnergyEventsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Stress events
+ */
+
+export function useGetClimateEnergyEvents<
+  TData = Awaited<ReturnType<typeof getClimateEnergyEvents>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyEvents>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetClimateEnergyEventsQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

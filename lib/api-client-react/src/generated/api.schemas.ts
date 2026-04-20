@@ -8,3 +8,97 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type ClimateEnergyMetricTrend =
+  (typeof ClimateEnergyMetricTrend)[keyof typeof ClimateEnergyMetricTrend];
+
+export const ClimateEnergyMetricTrend = {
+  up: "up",
+  down: "down",
+  flat: "flat",
+} as const;
+
+export type ClimateEnergyMetricStatus =
+  (typeof ClimateEnergyMetricStatus)[keyof typeof ClimateEnergyMetricStatus];
+
+export const ClimateEnergyMetricStatus = {
+  normal: "normal",
+  elevated: "elevated",
+  severe: "severe",
+  improving: "improving",
+} as const;
+
+export interface ClimateEnergyMetric {
+  id: string;
+  label: string;
+  value: number;
+  displayValue: string;
+  unit: string;
+  change: number;
+  trend: ClimateEnergyMetricTrend;
+  status: ClimateEnergyMetricStatus;
+  detail: string;
+}
+
+export interface ClimateEnergyOverview {
+  generatedAt: string;
+  dataWindow: string;
+  riskNarrative: string;
+  metrics: ClimateEnergyMetric[];
+  sourceNotes: string[];
+}
+
+export interface ClimateEnergyTrendPoint {
+  date: string;
+  heatIndex: number;
+  demandGw: number;
+  renewableShare: number;
+  reserveMargin: number;
+  co2Intensity: number;
+  aqi: number;
+  ozonePpb: number;
+}
+
+export interface ClimateEnergyRegion {
+  id: string;
+  name: string;
+  weatherRisk: number;
+  gridStress: number;
+  renewableShare: number;
+  reserveMargin: number;
+  emissionsIntensity: number;
+  aqi: number;
+  primaryDriver: string;
+  recommendation: string;
+}
+
+export type ClimateEnergyEventCategory =
+  (typeof ClimateEnergyEventCategory)[keyof typeof ClimateEnergyEventCategory];
+
+export const ClimateEnergyEventCategory = {
+  weather: "weather",
+  grid: "grid",
+  air: "air",
+  emissions: "emissions",
+} as const;
+
+export type ClimateEnergyEventSeverity =
+  (typeof ClimateEnergyEventSeverity)[keyof typeof ClimateEnergyEventSeverity];
+
+export const ClimateEnergyEventSeverity = {
+  watch: "watch",
+  warning: "warning",
+  critical: "critical",
+} as const;
+
+export interface ClimateEnergyEvent {
+  id: string;
+  date: string;
+  region: string;
+  category: ClimateEnergyEventCategory;
+  severity: ClimateEnergyEventSeverity;
+  title: string;
+  description: string;
+  attributedLoadGw: number;
+  affectedPopulationMillions: number;
+}
