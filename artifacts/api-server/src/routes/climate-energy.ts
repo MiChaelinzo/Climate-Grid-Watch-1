@@ -1,6 +1,8 @@
 import { Router, type IRouter } from "express";
 import {
+  GetClimateEnergyActionsResponse,
   GetClimateEnergyEventsResponse,
+  GetClimateEnergyForecastResponse,
   GetClimateEnergyOverviewResponse,
   GetClimateEnergyRegionsResponse,
   GetClimateEnergyTrendsResponse,
@@ -48,6 +50,24 @@ const events = [
   { id: "evt-105", date: "2026-03-26", region: "Mid-Atlantic / PJM", category: "grid" as const, severity: "watch" as const, title: "Urban peak congestion risk", description: "High humidity and weekday commercial load increased local congestion exposure near dense demand centers.", attributedLoadGw: 13.4, affectedPopulationMillions: 18.2 },
 ];
 
+const forecast = [
+  { date: "2026-04-11", demandGw: 462, heatRisk: 68, renewableShare: 39, reserveMargin: 13.8, expectedAqi: 67, riskScore: 61, confidence: 84 },
+  { date: "2026-04-12", demandGw: 488, heatRisk: 74, renewableShare: 36, reserveMargin: 11.9, expectedAqi: 76, riskScore: 69, confidence: 81 },
+  { date: "2026-04-13", demandGw: 517, heatRisk: 83, renewableShare: 33, reserveMargin: 9.2, expectedAqi: 91, riskScore: 78, confidence: 78 },
+  { date: "2026-04-14", demandGw: 548, heatRisk: 91, renewableShare: 29, reserveMargin: 6.8, expectedAqi: 112, riskScore: 88, confidence: 74 },
+  { date: "2026-04-15", demandGw: 536, heatRisk: 87, renewableShare: 31, reserveMargin: 7.6, expectedAqi: 104, riskScore: 84, confidence: 76 },
+  { date: "2026-04-16", demandGw: 501, heatRisk: 75, renewableShare: 38, reserveMargin: 11.4, expectedAqi: 82, riskScore: 70, confidence: 80 },
+  { date: "2026-04-17", demandGw: 469, heatRisk: 62, renewableShare: 44, reserveMargin: 15.9, expectedAqi: 61, riskScore: 55, confidence: 83 },
+];
+
+const actions = [
+  { id: "act-1", priority: "immediate" as const, region: "Texas / ERCOT", action: "Activate dispatchable demand response for the April 14 evening peak.", rationale: "Forecast reserve margin drops to 6.8% as cooling load and sunset ramp overlap.", expectedImpact: "Reduce peak exposure by 2.4 GW and lift margin above 8%.", owner: "Grid operations", confidence: 82 },
+  { id: "act-2", priority: "immediate" as const, region: "California / CAISO", action: "Pre-cool flexible commercial load before the evening ramp.", rationale: "Air-quality risk and net-load ramp both intensify during late afternoon.", expectedImpact: "Shift 1.1 GW away from high-emissions dispatch hours.", owner: "Demand flexibility", confidence: 79 },
+  { id: "act-3", priority: "next-24h" as const, region: "Midcontinent / MISO", action: "Prepare lower-carbon replacement reserves for thermal fleet cycling.", rationale: "Carbon intensity remains sensitive to renewable dips during heat-driven peaks.", expectedImpact: "Avoid 14-18 kg/MWh of marginal emissions intensity.", owner: "Market operations", confidence: 76 },
+  { id: "act-4", priority: "next-24h" as const, region: "Mid-Atlantic / PJM", action: "Increase monitoring of urban congestion and gas outage sensitivity.", rationale: "Humidity and weekday commercial load can stress dense load pockets.", expectedImpact: "Reduce local reliability surprise risk during afternoon peaks.", owner: "Reliability coordination", confidence: 73 },
+  { id: "act-5", priority: "monitor" as const, region: "Great Plains / SPP", action: "Track wind forecast spread and commitment confidence bands.", rationale: "High renewable share lowers emissions but increases balancing sensitivity.", expectedImpact: "Improve reserve commitment timing without over-procuring thermal backup.", owner: "Forecast desk", confidence: 85 },
+];
+
 router.get("/climate-energy/overview", (_req, res): void => {
   const overview = {
     generatedAt: new Date().toISOString(),
@@ -80,6 +100,14 @@ router.get("/climate-energy/regions", (_req, res): void => {
 
 router.get("/climate-energy/events", (_req, res): void => {
   res.json(GetClimateEnergyEventsResponse.parse(events));
+});
+
+router.get("/climate-energy/forecast", (_req, res): void => {
+  res.json(GetClimateEnergyForecastResponse.parse(forecast));
+});
+
+router.get("/climate-energy/actions", (_req, res): void => {
+  res.json(GetClimateEnergyActionsResponse.parse(actions));
 });
 
 export default router;

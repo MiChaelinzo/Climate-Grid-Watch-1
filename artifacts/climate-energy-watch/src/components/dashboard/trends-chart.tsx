@@ -1,17 +1,17 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Area, ComposedChart } from "recharts";
 import { CSVLink } from "react-csv";
 import { Download } from "lucide-react";
 import { format } from "date-fns";
 import type { ClimateEnergyTrendPoint } from "@workspace/api-client-react";
 
 const CHART_COLORS = {
-  blue: "#0079F2",
-  purple: "#795EFF",
-  green: "#009118",
-  red: "#A60808",
-  pink: "#ec4899",
+  blue: "hsl(var(--chart-1))",
+  purple: "hsl(var(--chart-2))",
+  green: "hsl(var(--chart-3))",
+  red: "hsl(var(--chart-4))",
+  pink: "hsl(var(--chart-5))",
 };
 
 function parseLocalDate(dateStr: string): Date {
@@ -38,9 +38,10 @@ function CustomTooltip({ active, payload, label }: any) {
         border: "1px solid #e0e0e0",
         color: "#1a1a1a",
         fontSize: "13px",
+        boxShadow: "0 4px 6px rgba(0,0,0,0.05)"
       }}
     >
-      <div style={{ marginBottom: "6px", fontWeight: 500, display: "flex", alignItems: "center", gap: "6px" }}>
+      <div style={{ marginBottom: "6px", fontWeight: 600, display: "flex", alignItems: "center", gap: "6px" }}>
         {formatDate(label, "MMM d, yyyy")}
       </div>
       {payload.map((entry: any, index: number) => (
@@ -48,8 +49,8 @@ function CustomTooltip({ active, payload, label }: any) {
           {entry.color && entry.color !== "#ffffff" && (
             <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: entry.color, flexShrink: 0 }} />
           )}
-          <span style={{ color: "#444" }}>{entry.name}</span>
-          <span style={{ marginLeft: "auto", fontWeight: 600 }}>
+          <span style={{ color: "#555" }}>{entry.name}</span>
+          <span style={{ marginLeft: "auto", fontWeight: 600, color: "#111" }}>
             {typeof entry.value === "number" ? entry.value.toLocaleString() : entry.value}
           </span>
         </div>
@@ -65,7 +66,7 @@ function CustomLegend({ payload }: any) {
       {payload.map((entry: any, index: number) => (
         <div key={index} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
           <span style={{ display: "inline-block", width: "10px", height: "10px", borderRadius: "2px", backgroundColor: entry.color, flexShrink: 0 }} />
-          <span>{entry.value}</span>
+          <span className="font-medium text-muted-foreground">{entry.value}</span>
         </div>
       ))}
     </div>
@@ -77,9 +78,9 @@ export function TrendsChart({ loading, data, isDark }: { loading: boolean; data?
   const tickColor = isDark ? "#98999C" : "#71717a";
 
   return (
-    <Card className="h-full">
-      <CardHeader className="px-4 pt-4 pb-2 flex-row items-center justify-between space-y-0">
-        <CardTitle className="text-base">System Stress & Demand Trends</CardTitle>
+    <Card className="h-full shadow-sm border-border">
+      <CardHeader className="px-5 pt-5 pb-3 flex-row items-center justify-between space-y-0">
+        <CardTitle className="text-base font-semibold tracking-tight">System Stress & Demand Trends</CardTitle>
         {!loading && data && data.length > 0 && (
           <CSVLink
             data={data}
@@ -92,25 +93,31 @@ export function TrendsChart({ loading, data, isDark }: { loading: boolean; data?
           </CSVLink>
         )}
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-5 pb-5">
         {loading ? (
           <Skeleton className="w-full h-[300px]" />
         ) : data && data.length > 0 ? (
           <ResponsiveContainer width="100%" height={300} debounce={0}>
-            <LineChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
-              <XAxis dataKey="date" tickFormatter={(d) => formatDate(d)} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} />
-              <YAxis yAxisId="left" tickFormatter={(v) => `${v} GW`} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} />
-              <YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `${v}`} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} />
+            <ComposedChart data={data} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id="gradientDemand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor={CHART_COLORS.blue} stopOpacity={0.2} />
+                  <stop offset="95%" stopColor={CHART_COLORS.blue} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+              <XAxis dataKey="date" tickFormatter={(d) => formatDate(d)} tick={{ fontSize: 12, fill: tickColor, fontWeight: 500 }} stroke={tickColor} tickLine={false} axisLine={false} dy={10} />
+              <YAxis yAxisId="left" tickFormatter={(v) => `${v} GW`} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `${v}`} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} tickLine={false} axisLine={false} />
               <Tooltip content={<CustomTooltip />} isAnimationActive={false} cursor={{ stroke: tickColor, strokeDasharray: '3 3' }} />
               <Legend content={<CustomLegend />} />
-              <Line yAxisId="left" type="monotone" dataKey="demandGw" name="Demand (GW)" stroke={CHART_COLORS.blue} strokeWidth={2} dot={false} activeDot={{ r: 5, fill: CHART_COLORS.blue, stroke: '#ffffff', strokeWidth: 3 }} isAnimationActive={false} />
-              <Line yAxisId="right" type="monotone" dataKey="heatIndex" name="Heat Index" stroke={CHART_COLORS.red} strokeWidth={2} dot={false} activeDot={{ r: 5, fill: CHART_COLORS.red, stroke: '#ffffff', strokeWidth: 3 }} isAnimationActive={false} />
-              <Line yAxisId="right" type="monotone" dataKey="aqi" name="AQI" stroke={CHART_COLORS.purple} strokeWidth={2} dot={false} activeDot={{ r: 5, fill: CHART_COLORS.purple, stroke: '#ffffff', strokeWidth: 3 }} isAnimationActive={false} />
-            </LineChart>
+              <Area yAxisId="left" type="monotone" dataKey="demandGw" name="Demand (GW)" fill="url(#gradientDemand)" stroke={CHART_COLORS.blue} strokeWidth={2} isAnimationActive={false} />
+              <Line yAxisId="right" type="monotone" dataKey="heatIndex" name="Heat Index" stroke={CHART_COLORS.red} strokeWidth={2} dot={false} activeDot={{ r: 5, fill: CHART_COLORS.red, stroke: '#ffffff', strokeWidth: 2 }} isAnimationActive={false} />
+              <Line yAxisId="right" type="monotone" dataKey="aqi" name="AQI" stroke={CHART_COLORS.purple} strokeWidth={2} dot={false} strokeDasharray="4 4" activeDot={{ r: 5, fill: CHART_COLORS.purple, stroke: '#ffffff', strokeWidth: 2 }} isAnimationActive={false} />
+            </ComposedChart>
           </ResponsiveContainer>
         ) : (
-          <div className="w-full h-[300px] flex items-center justify-center text-muted-foreground">
+          <div className="w-full h-[300px] flex items-center justify-center text-muted-foreground bg-muted/20 rounded-md">
             No data available
           </div>
         )}

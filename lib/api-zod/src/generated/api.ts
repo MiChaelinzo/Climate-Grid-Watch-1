@@ -95,3 +95,39 @@ export const GetClimateEnergyEventsResponseItem = zod.object({
 export const GetClimateEnergyEventsResponse = zod.array(
   GetClimateEnergyEventsResponseItem,
 );
+
+/**
+ * Returns forward-looking weather, demand, reserve, renewable, and air-quality risk indicators.
+ * @summary Seven-day risk forecast
+ */
+export const GetClimateEnergyForecastResponseItem = zod.object({
+  date: zod.string(),
+  demandGw: zod.number(),
+  heatRisk: zod.number(),
+  renewableShare: zod.number(),
+  reserveMargin: zod.number(),
+  expectedAqi: zod.number(),
+  riskScore: zod.number(),
+  confidence: zod.number(),
+});
+export const GetClimateEnergyForecastResponse = zod.array(
+  GetClimateEnergyForecastResponseItem,
+);
+
+/**
+ * Returns ranked recommended actions for grid, climate, air-quality, and emissions risk reduction.
+ * @summary Recommended operational actions
+ */
+export const GetClimateEnergyActionsResponseItem = zod.object({
+  id: zod.string(),
+  priority: zod.enum(["immediate", "next-24h", "monitor"]),
+  region: zod.string(),
+  action: zod.string(),
+  rationale: zod.string(),
+  expectedImpact: zod.string(),
+  owner: zod.string(),
+  confidence: zod.number(),
+});
+export const GetClimateEnergyActionsResponse = zod.array(
+  GetClimateEnergyActionsResponseItem,
+);
