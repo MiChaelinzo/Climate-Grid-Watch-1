@@ -84,6 +84,36 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ClimateEnergyEvent"
+  /climate-energy/forecast:
+    get:
+      operationId: getClimateEnergyForecast
+      tags: [climate-energy]
+      summary: Seven-day risk forecast
+      description: Returns forward-looking weather, demand, reserve, renewable, and air-quality risk indicators.
+      responses:
+        "200":
+          description: Forecast points
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClimateEnergyForecastPoint"
+  /climate-energy/actions:
+    get:
+      operationId: getClimateEnergyActions
+      tags: [climate-energy]
+      summary: Recommended operational actions
+      description: Returns ranked recommended actions for grid, climate, air-quality, and emissions risk reduction.
+      responses:
+        "200":
+          description: Action recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClimateEnergyAction"
 components:
   schemas:
     HealthStatus:
@@ -203,3 +233,44 @@ components:
         affectedPopulationMillions:
           type: number
       required: [id, date, region, category, severity, title, description, attributedLoadGw, affectedPopulationMillions]
+    ClimateEnergyForecastPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        demandGw:
+          type: number
+        heatRisk:
+          type: number
+        renewableShare:
+          type: number
+        reserveMargin:
+          type: number
+        expectedAqi:
+          type: number
+        riskScore:
+          type: number
+        confidence:
+          type: number
+      required: [date, demandGw, heatRisk, renewableShare, reserveMargin, expectedAqi, riskScore, confidence]
+    ClimateEnergyAction:
+      type: object
+      properties:
+        id:
+          type: string
+        priority:
+          type: string
+          enum: [immediate, next-24h, monitor]
+        region:
+          type: string
+        action:
+          type: string
+        rationale:
+          type: string
+        expectedImpact:
+          type: string
+        owner:
+          type: string
+        confidence:
+          type: number
+      required: [id, priority, region, action, rationale, expectedImpact, owner, confidence]

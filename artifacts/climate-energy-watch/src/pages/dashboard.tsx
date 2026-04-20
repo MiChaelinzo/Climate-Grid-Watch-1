@@ -5,17 +5,22 @@ import {
   useGetClimateEnergyTrends,
   useGetClimateEnergyRegions,
   useGetClimateEnergyEvents,
+  useGetClimateEnergyForecast,
+  useGetClimateEnergyActions,
   getGetClimateEnergyOverviewQueryKey,
   getGetClimateEnergyTrendsQueryKey,
   getGetClimateEnergyRegionsQueryKey,
-  getGetClimateEnergyEventsQueryKey
+  getGetClimateEnergyEventsQueryKey,
+  getGetClimateEnergyForecastQueryKey,
+  getGetClimateEnergyActionsQueryKey
 } from "@workspace/api-client-react";
 import { Sun, Moon, Printer, RefreshCw, ChevronDown, Check } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { OverviewCards } from "@/components/dashboard/overview-cards";
 import { TrendsChart } from "@/components/dashboard/trends-chart";
 import { RegionsTable } from "@/components/dashboard/regions-table";
 import { EventsList } from "@/components/dashboard/events-list";
+import { ForecastChart } from "@/components/dashboard/forecast-chart";
+import { ActionsList } from "@/components/dashboard/actions-list";
 
 const INTERVAL_OPTIONS = [
   { label: "Every 5 min", ms: 5 * 60 * 1000 },
@@ -39,6 +44,8 @@ export default function Dashboard() {
   const trendsQuery = useGetClimateEnergyTrends();
   const regionsQuery = useGetClimateEnergyRegions();
   const eventsQuery = useGetClimateEnergyEvents();
+  const forecastQuery = useGetClimateEnergyForecast();
+  const actionsQuery = useGetClimateEnergyActions();
 
   const loading =
     overviewQuery.isLoading ||
@@ -48,7 +55,11 @@ export default function Dashboard() {
     regionsQuery.isLoading ||
     regionsQuery.isFetching ||
     eventsQuery.isLoading ||
-    eventsQuery.isFetching;
+    eventsQuery.isFetching ||
+    forecastQuery.isLoading ||
+    forecastQuery.isFetching ||
+    actionsQuery.isLoading ||
+    actionsQuery.isFetching;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
@@ -88,6 +99,8 @@ export default function Dashboard() {
     queryClient.invalidateQueries({ queryKey: getGetClimateEnergyTrendsQueryKey() });
     queryClient.invalidateQueries({ queryKey: getGetClimateEnergyRegionsQueryKey() });
     queryClient.invalidateQueries({ queryKey: getGetClimateEnergyEventsQueryKey() });
+    queryClient.invalidateQueries({ queryKey: getGetClimateEnergyForecastQueryKey() });
+    queryClient.invalidateQueries({ queryKey: getGetClimateEnergyActionsQueryKey() });
   };
 
   const lastRefreshed = overviewQuery.dataUpdatedAt
@@ -101,11 +114,12 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background px-5 py-4 pt-[32px] pb-[32px] pl-[24px] pr-[24px]">
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-[1400px] mx-auto space-y-6">
+        
         {/* Header */}
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="pt-2">
-            <h1 className="font-bold text-[32px]">Climate & Energy Watch</h1>
+            <h1 className="font-bold text-[32px] tracking-tight">Climate & Energy Watch</h1>
             <p className="text-muted-foreground mt-1.5 text-[14px]">National climate-energy risk and grid operations console</p>
             
             {DATA_SOURCES.length > 0 && (
@@ -131,7 +145,6 @@ export default function Dashboard() {
             {lastRefreshed && <p className="text-[12px] text-muted-foreground mt-3">Last refresh: {lastRefreshed}</p>}
           </div>
           <div className="flex items-center gap-3 pt-2 print:hidden">
-            {/* Split Refresh */}
             <div className="relative" ref={dropdownRef}>
               <div
                 className="flex items-center rounded-[6px] overflow-hidden h-[26px] text-[12px]"
@@ -216,25 +229,25 @@ export default function Dashboard() {
 
         {/* Narrative */}
         {overviewQuery.data && (
-          <div className="mb-4 p-4 rounded-lg border border-border bg-card">
-            <p className="text-sm font-medium leading-relaxed">{overviewQuery.data.riskNarrative}</p>
+          <div className="p-4 rounded-lg border-l-4 border-l-primary bg-card shadow-sm">
+            <p className="text-[15px] font-medium leading-relaxed">{overviewQuery.data.riskNarrative}</p>
           </div>
         )}
 
         {/* KPIs */}
         <OverviewCards loading={loading} data={overviewQuery.data} />
 
-        {/* Charts & Trends */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="lg:col-span-2 space-y-4">
+            <ForecastChart loading={loading} data={forecastQuery.data} isDark={isDark} />
             <TrendsChart loading={loading} data={trendsQuery.data} isDark={isDark} />
           </div>
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 space-y-4">
+            <ActionsList loading={loading} data={actionsQuery.data} />
             <EventsList loading={loading} data={eventsQuery.data} />
           </div>
         </div>
 
-        {/* Regions Table */}
         <RegionsTable loading={loading} data={regionsQuery.data} />
 
       </div>

@@ -102,3 +102,34 @@ export interface ClimateEnergyEvent {
   attributedLoadGw: number;
   affectedPopulationMillions: number;
 }
+
+export interface ClimateEnergyForecastPoint {
+  date: string;
+  demandGw: number;
+  heatRisk: number;
+  renewableShare: number;
+  reserveMargin: number;
+  expectedAqi: number;
+  riskScore: number;
+  confidence: number;
+}
+
+export type ClimateEnergyActionPriority =
+  (typeof ClimateEnergyActionPriority)[keyof typeof ClimateEnergyActionPriority];
+
+export const ClimateEnergyActionPriority = {
+  immediate: "immediate",
+  "next-24h": "next-24h",
+  monitor: "monitor",
+} as const;
+
+export interface ClimateEnergyAction {
+  id: string;
+  priority: ClimateEnergyActionPriority;
+  region: string;
+  action: string;
+  rationale: string;
+  expectedImpact: string;
+  owner: string;
+  confidence: number;
+}

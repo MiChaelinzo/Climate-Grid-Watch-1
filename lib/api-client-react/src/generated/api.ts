@@ -14,7 +14,9 @@ import type {
 } from "@tanstack/react-query";
 
 import type {
+  ClimateEnergyAction,
   ClimateEnergyEvent,
+  ClimateEnergyForecastPoint,
   ClimateEnergyOverview,
   ClimateEnergyRegion,
   ClimateEnergyTrendPoint,
@@ -409,6 +411,163 @@ export function useGetClimateEnergyEvents<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetClimateEnergyEventsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns forward-looking weather, demand, reserve, renewable, and air-quality risk indicators.
+ * @summary Seven-day risk forecast
+ */
+export const getGetClimateEnergyForecastUrl = () => {
+  return `/api/climate-energy/forecast`;
+};
+
+export const getClimateEnergyForecast = async (
+  options?: RequestInit,
+): Promise<ClimateEnergyForecastPoint[]> => {
+  return customFetch<ClimateEnergyForecastPoint[]>(
+    getGetClimateEnergyForecastUrl(),
+    {
+      ...options,
+      method: "GET",
+    },
+  );
+};
+
+export const getGetClimateEnergyForecastQueryKey = () => {
+  return [`/api/climate-energy/forecast`] as const;
+};
+
+export const getGetClimateEnergyForecastQueryOptions = <
+  TData = Awaited<ReturnType<typeof getClimateEnergyForecast>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyForecast>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetClimateEnergyForecastQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getClimateEnergyForecast>>
+  > = ({ signal }) => getClimateEnergyForecast({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyForecast>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetClimateEnergyForecastQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getClimateEnergyForecast>>
+>;
+export type GetClimateEnergyForecastQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Seven-day risk forecast
+ */
+
+export function useGetClimateEnergyForecast<
+  TData = Awaited<ReturnType<typeof getClimateEnergyForecast>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyForecast>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetClimateEnergyForecastQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns ranked recommended actions for grid, climate, air-quality, and emissions risk reduction.
+ * @summary Recommended operational actions
+ */
+export const getGetClimateEnergyActionsUrl = () => {
+  return `/api/climate-energy/actions`;
+};
+
+export const getClimateEnergyActions = async (
+  options?: RequestInit,
+): Promise<ClimateEnergyAction[]> => {
+  return customFetch<ClimateEnergyAction[]>(getGetClimateEnergyActionsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetClimateEnergyActionsQueryKey = () => {
+  return [`/api/climate-energy/actions`] as const;
+};
+
+export const getGetClimateEnergyActionsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getClimateEnergyActions>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyActions>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetClimateEnergyActionsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getClimateEnergyActions>>
+  > = ({ signal }) => getClimateEnergyActions({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyActions>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetClimateEnergyActionsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getClimateEnergyActions>>
+>;
+export type GetClimateEnergyActionsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Recommended operational actions
+ */
+
+export function useGetClimateEnergyActions<
+  TData = Awaited<ReturnType<typeof getClimateEnergyActions>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getClimateEnergyActions>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetClimateEnergyActionsQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

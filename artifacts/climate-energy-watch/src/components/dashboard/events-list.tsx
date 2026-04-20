@@ -20,13 +20,13 @@ function formatDate(dateStr: string, fmt = "MMM d"): string {
 
 export function EventsList({ loading, data }: { loading: boolean; data?: ClimateEnergyEvent[] }) {
   return (
-    <Card className="h-full flex flex-col">
-      <CardHeader className="px-4 pt-4 pb-2">
-        <CardTitle className="text-base">Notable Stress Events</CardTitle>
+    <Card className="h-full flex flex-col shadow-sm border-border">
+      <CardHeader className="px-5 pt-5 pb-3">
+        <CardTitle className="text-base font-semibold tracking-tight">Notable Stress Events</CardTitle>
       </CardHeader>
       <CardContent className="flex-1 p-0">
         {loading ? (
-          <div className="p-4 space-y-4">
+          <div className="p-5 space-y-5">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="space-y-2">
                 <Skeleton className="h-4 w-3/4" />
@@ -35,29 +35,35 @@ export function EventsList({ loading, data }: { loading: boolean; data?: Climate
             ))}
           </div>
         ) : data && data.length > 0 ? (
-          <ScrollArea className="h-[300px] px-4">
-            <div className="space-y-4 pb-4">
+          <ScrollArea className="h-[300px] px-5">
+            <div className="space-y-4 pb-5">
               {data.map((event) => {
                 const isCritical = event.severity === "critical";
                 const isWarning = event.severity === "warning";
                 
-                let badgeClass = "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200";
-                if (isCritical) badgeClass = "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200";
-                if (isWarning) badgeClass = "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200";
+                let badgeClass = "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 border-blue-200 dark:border-blue-800";
+                if (isCritical) badgeClass = "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 border-red-200 dark:border-red-800";
+                if (isWarning) badgeClass = "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-800";
 
                 return (
-                  <div key={event.id} className="border-b border-border pb-3 last:border-0 last:pb-0">
-                    <div className="flex items-start justify-between gap-2 mb-1">
-                      <span className="font-semibold text-sm">{event.title}</span>
-                      <Badge variant="outline" className={`text-[10px] uppercase font-bold border-0 ${badgeClass}`}>
+                  <div key={event.id} className="pb-4 border-b border-border/50 last:border-0 last:pb-0">
+                    <div className="flex items-start justify-between gap-3 mb-1.5">
+                      <span className="font-semibold text-sm leading-tight">{event.title}</span>
+                      <Badge variant="outline" className={`text-[10px] uppercase font-bold px-2 py-0.5 shrink-0 ${badgeClass}`}>
                         {event.severity}
                       </Badge>
                     </div>
-                    <p className="text-xs text-muted-foreground mb-2">{event.description}</p>
-                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                      <span className="font-medium text-foreground">{event.region}</span>
+                    <p className="text-[12.5px] text-muted-foreground leading-snug mb-2">{event.description}</p>
+                    <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-[11px] font-medium text-muted-foreground bg-muted/30 px-2 py-1 rounded inline-flex">
+                      <span className="text-foreground/80">{event.region}</span>
+                      <span className="opacity-50">&bull;</span>
                       <span>{formatDate(event.date)}</span>
-                      {event.attributedLoadGw > 0 && <span>{event.attributedLoadGw} GW load</span>}
+                      {event.attributedLoadGw > 0 && (
+                        <>
+                          <span className="opacity-50">&bull;</span>
+                          <span className="text-destructive">{event.attributedLoadGw} GW load</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 );
@@ -65,7 +71,7 @@ export function EventsList({ loading, data }: { loading: boolean; data?: Climate
             </div>
           </ScrollArea>
         ) : (
-          <div className="p-4 text-center text-muted-foreground text-sm">
+          <div className="p-5 text-center text-muted-foreground text-sm bg-muted/20 mx-5 rounded-md">
             No events reported.
           </div>
         )}
