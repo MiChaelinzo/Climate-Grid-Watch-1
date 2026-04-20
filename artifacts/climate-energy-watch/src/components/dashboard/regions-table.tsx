@@ -102,7 +102,7 @@ export function RegionsTable({ loading, data }: { loading: boolean; data?: Clima
 
   return (
     <Card className="shadow-sm border-border">
-      <CardHeader className="px-5 pt-5 pb-4 flex flex-row items-center justify-between border-b border-border/40">
+      <CardHeader className="px-5 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/40">
         <CardTitle className="text-base font-semibold tracking-tight">Regional Profiles</CardTitle>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -110,7 +110,7 @@ export function RegionsTable({ loading, data }: { loading: boolean; data?: Clima
             placeholder="Search regions..."
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
-            className="pl-9 w-[250px] h-9 text-sm bg-muted/20 border-border/60 focus-visible:ring-primary/20"
+            className="pl-9 w-full sm:w-[250px] h-9 text-sm bg-muted/20 border-border/60 focus-visible:ring-primary/20"
           />
         </div>
       </CardHeader>
@@ -122,7 +122,7 @@ export function RegionsTable({ loading, data }: { loading: boolean; data?: Clima
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <Table>
+            <Table className="min-w-[1120px]">
               <TableHeader className="bg-muted/10">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow key={headerGroup.id} className="border-border/40 hover:bg-transparent">

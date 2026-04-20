@@ -78,7 +78,7 @@ export function ForecastChart({ loading, data, isDark }: { loading: boolean; dat
   const tickColor = isDark ? "#98999C" : "#71717a";
 
   return (
-    <Card className="h-full shadow-sm border-border">
+    <Card className="shadow-sm border-border">
       <CardHeader className="px-5 pt-5 pb-3 flex-row items-center justify-between space-y-0">
         <CardTitle className="text-base font-semibold tracking-tight">7-Day Risk & Demand Forecast</CardTitle>
         {!loading && data && data.length > 0 && (
@@ -97,12 +97,12 @@ export function ForecastChart({ loading, data, isDark }: { loading: boolean; dat
         {loading ? (
           <Skeleton className="w-full h-[300px]" />
         ) : data && data.length > 0 ? (
-          <ResponsiveContainer width="100%" height={300} debounce={0}>
-            <ComposedChart data={data} margin={{ top: 10, right: 18, left: 18, bottom: 0 }}>
+          <ResponsiveContainer width="100%" height={320} debounce={0}>
+            <ComposedChart data={data} margin={{ top: 10, right: 18, left: 12, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-              <XAxis dataKey="date" tickFormatter={(d) => formatDate(d, "MMM d")} tick={{ fontSize: 12, fill: tickColor, fontWeight: 500 }} stroke={tickColor} tickLine={false} axisLine={false} dy={10} />
-              <YAxis yAxisId="left" domain={[400, 560]} ticks={[400, 450, 500, 550]} tickFormatter={(v) => `${v} GW`} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} tickLine={false} axisLine={false} width={58} />
-              <YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 12, fill: tickColor }} stroke={tickColor} tickLine={false} axisLine={false} />
+              <XAxis dataKey="date" tickFormatter={(d) => formatDate(d, "MMM d")} tick={{ fontSize: 11, fill: tickColor, fontWeight: 500 }} stroke={tickColor} tickLine={false} axisLine={false} tickMargin={12} minTickGap={14} interval="preserveStartEnd" />
+              <YAxis yAxisId="left" domain={[400, 560]} ticks={[400, 450, 500, 550]} tickFormatter={(v) => `${v} GW`} tick={{ fontSize: 11, fill: tickColor }} stroke={tickColor} tickLine={false} axisLine={false} width={58} allowDecimals={false} />
+              <YAxis yAxisId="right" orientation="right" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fill: tickColor }} stroke={tickColor} tickLine={false} axisLine={false} width={42} allowDecimals={false} />
               <Tooltip content={<CustomTooltip />} isAnimationActive={false} cursor={{ fill: 'rgba(0,0,0,0.05)', stroke: 'none' }} />
               <Legend content={<CustomLegend />} />
               <Bar yAxisId="left" dataKey="demandGw" name="Demand (GW)" fill={CHART_COLORS.blue} fillOpacity={0.85} activeBar={{ fillOpacity: 1 }} isAnimationActive={false} radius={[4, 4, 0, 0]} maxBarSize={50} />

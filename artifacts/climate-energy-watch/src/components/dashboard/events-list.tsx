@@ -3,7 +3,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import type { ClimateEnergyEvent } from "@workspace/api-client-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 function parseLocalDate(dateStr: string): Date {
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -35,7 +34,7 @@ export function EventsList({ loading, data }: { loading: boolean; data?: Climate
             ))}
           </div>
         ) : data && data.length > 0 ? (
-          <ScrollArea className="h-[300px] px-5">
+          <div className="px-5 max-h-none xl:max-h-[420px] xl:overflow-y-auto">
             <div className="space-y-4 pb-5">
               {data.map((event) => {
                 const isCritical = event.severity === "critical";
@@ -47,9 +46,9 @@ export function EventsList({ loading, data }: { loading: boolean; data?: Climate
 
                 return (
                   <div key={event.id} className="pb-4 border-b border-border/50 last:border-0 last:pb-0">
-                    <div className="flex items-start justify-between gap-3 mb-1.5">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 mb-1.5">
                       <span className="font-semibold text-sm leading-tight">{event.title}</span>
-                      <Badge variant="outline" className={`text-[10px] uppercase font-bold px-2 py-0.5 shrink-0 ${badgeClass}`}>
+                      <Badge variant="outline" className={`w-fit text-[10px] uppercase font-bold px-2 py-0.5 shrink-0 whitespace-nowrap ${badgeClass}`}>
                         {event.severity}
                       </Badge>
                     </div>
@@ -69,7 +68,7 @@ export function EventsList({ loading, data }: { loading: boolean; data?: Climate
                 );
               })}
             </div>
-          </ScrollArea>
+          </div>
         ) : (
           <div className="p-5 text-center text-muted-foreground text-sm bg-muted/20 mx-5 rounded-md">
             No events reported.

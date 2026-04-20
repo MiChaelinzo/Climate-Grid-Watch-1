@@ -113,13 +113,13 @@ export default function Dashboard() {
     : null;
 
   return (
-    <div className="min-h-screen bg-background px-5 py-4 pt-[32px] pb-[32px] pl-[24px] pr-[24px]">
-      <div className="max-w-[1400px] mx-auto space-y-6">
+    <div className="min-h-screen bg-background px-3 py-4 sm:px-5 lg:px-6 lg:pt-8 lg:pb-8">
+      <div className="max-w-[1400px] mx-auto space-y-5 sm:space-y-6">
         
         {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <div className="pt-2">
-            <h1 className="font-bold text-[32px] tracking-tight">Climate & Energy Watch</h1>
+            <h1 className="font-bold text-[28px] sm:text-[32px] tracking-tight leading-tight">Climate & Energy Watch</h1>
             <p className="text-muted-foreground mt-1.5 text-[14px]">National climate-energy risk and grid operations console</p>
             
             {DATA_SOURCES.length > 0 && (
@@ -144,7 +144,7 @@ export default function Dashboard() {
             
             {lastRefreshed && <p className="text-[12px] text-muted-foreground mt-3">Last refresh: {lastRefreshed}</p>}
           </div>
-          <div className="flex items-center gap-3 pt-2 print:hidden">
+          <div className="flex items-center gap-2 sm:gap-3 pt-2 print:hidden">
             <div className="relative" ref={dropdownRef}>
               <div
                 className="flex items-center rounded-[6px] overflow-hidden h-[26px] text-[12px]"
@@ -237,12 +237,12 @@ export default function Dashboard() {
         {/* KPIs */}
         <OverviewCards loading={loading} data={overviewQuery.data} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 items-start">
+          <div className="xl:col-span-2 space-y-4 min-w-0">
             <ForecastChart loading={loading} data={forecastQuery.data} isDark={isDark} />
             <TrendsChart loading={loading} data={trendsQuery.data} isDark={isDark} />
           </div>
-          <div className="lg:col-span-1 space-y-4">
+          <div className="xl:col-span-1 space-y-4 min-w-0">
             <ActionsList loading={loading} data={actionsQuery.data} />
             <EventsList loading={loading} data={eventsQuery.data} />
           </div>

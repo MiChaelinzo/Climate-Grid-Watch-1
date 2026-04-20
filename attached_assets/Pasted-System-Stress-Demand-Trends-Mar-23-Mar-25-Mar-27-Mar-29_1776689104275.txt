@@ -1,0 +1,122 @@
+System Stress & Demand Trends
+Mar 23
+Mar 25
+Mar 27
+Mar 29
+Mar 31
+Apr 2
+Apr 4
+Apr 6
+Apr 8
+Apr 10
+0 GW
+150 GW
+300GW
+450GW
+600GW
+0
+30
+60
+90
+120
+Demand (GW)
+Heat Index
+AQI
+Recommended Actions
+Activate dispatchable demand response for the April 14 evening peak.
+Texas / ERCOT • Grid operations
+immediate
+Rationale: Forecast reserve margin drops to 6.8% as cooling load and sunset ramp overlap.
+
+Impact: Reduce peak exposure by 2.4 GW and lift margin above 8%.
+
+Confidence
+82%
+Pre-cool flexible commercial load before the evening ramp.
+California / CAISO • Demand flexibility
+immediate
+Rationale: Air-quality risk and net-load ramp both intensify during late afternoon.
+
+Impact: Shift 1.1 GW away from high-emissions dispatch hours.
+
+Confidence
+79%
+Prepare lower-carbon replacement reserves for thermal fleet cycling.
+Midcontinent / MISO • Market operations
+next 24h
+Rationale: Carbon intensity remains sensitive to renewable dips during heat-driven peaks.
+
+Impact: Avoid 14-18 kg/MWh of marginal emissions intensity.
+
+Confidence
+76%
+Increase monitoring of urban congestion and gas outage sensitivity.
+Mid-Atlantic / PJM • Reliability coordination
+next 24h
+Rationale: Humidity and weekday commercial load can stress dense load pockets.
+
+Impact: Reduce local reliability surprise risk during afternoon peaks.
+
+Confidence
+73%
+Track wind forecast spread and commitment confidence bands.
+Great Plains / SPP • Forecast desk
+monitor
+Rationale: High renewable share lowers emissions but increases balancing sensitivity.
+
+Impact: Improve reserve commitment timing without over-procuring thermal backup.
+
+Confidence
+85%
+Notable Stress Events
+Reserve margin below 7% during heat peak
+critical
+Modeled cooling demand pushed evening reserve margins into emergency-watch territory while wind output softened after sunset.
+
+Texas / ERCOT
+•
+Apr 6
+•
+34.2 GW load
+Ozone and smoke compound air-quality burden
+warning
+Ozone exceeded sensitive-group thresholds while stagnant winds raised fine-particle exposure risk in inland basins.
+
+California / CAISO
+•
+Apr 5
+•
+11.6 GW load
+Carbon intensity spike from thermal dispatch
+warning
+Lower renewable output and higher cooling demand shifted marginal generation toward fossil units for two evening peaks.
+
+Midcontinent / MISO
+•
+Apr 3
+•
+18.9 GW load
+Wind ramp uncertainty elevated
+watch
+Forecast spread widened for a late-day wind drop, increasing balancing needs across high-renewable zones.
+
+Great Plains / SPP
+•
+Mar 28
+•
+7.8 GW load
+Urban peak congestion risk
+watch
+High humidity and weekday commercial load increased local congestion exposure near dense demand centers.
+
+Mid-Atlantic / PJM
+•
+Mar 26
+•
+13.4 GW load
+Regional Profiles
+Search regions...
+Texas / ERCOT	
+86.0
+91.0
+7.4%
