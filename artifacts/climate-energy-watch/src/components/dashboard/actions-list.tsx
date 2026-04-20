@@ -1,7 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import type { ClimateEnergyAction } from "@workspace/api-client-react";
 import { AlertCircle, Clock, Eye } from "lucide-react";
 
@@ -26,7 +25,7 @@ export function ActionsList({ loading, data }: { loading: boolean; data?: Climat
             ))}
           </div>
         ) : data && data.length > 0 ? (
-          <ScrollArea className="h-[300px] px-5">
+          <div className="px-5 max-h-none xl:max-h-[420px] xl:overflow-y-auto">
             <div className="space-y-4 pb-5">
               {data.map((action) => {
                 const isImmediate = action.priority === "immediate";
@@ -45,12 +44,12 @@ export function ActionsList({ loading, data }: { loading: boolean; data?: Climat
 
                 return (
                   <div key={action.id} className="p-3.5 rounded-lg border border-border bg-card hover:bg-muted/50 transition-colors">
-                    <div className="flex items-start justify-between gap-3 mb-2">
-                      <div className="flex flex-col">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3 mb-2">
+                      <div className="flex min-w-0 flex-col">
                         <span className="font-semibold text-sm leading-tight text-foreground">{action.action}</span>
                         <span className="text-[11px] font-medium text-muted-foreground mt-0.5">{action.region} &bull; {action.owner}</span>
                       </div>
-                      <Badge variant="outline" className={`text-[10px] uppercase font-bold px-2 py-0.5 flex items-center gap-1 shrink-0 ${badgeClass}`}>
+                      <Badge variant="outline" className={`w-fit text-[10px] uppercase font-bold px-2 py-0.5 flex items-center gap-1 shrink-0 whitespace-nowrap ${badgeClass}`}>
                         <Icon className="w-3 h-3" />
                         {action.priority.replace('-', ' ')}
                       </Badge>
@@ -59,7 +58,7 @@ export function ActionsList({ loading, data }: { loading: boolean; data?: Climat
                       <p className="text-[12px] text-muted-foreground leading-relaxed"><span className="font-medium text-foreground/80">Rationale:</span> {action.rationale}</p>
                       <p className="text-[12px] text-muted-foreground leading-relaxed"><span className="font-medium text-foreground/80">Impact:</span> {action.expectedImpact}</p>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between text-[11px]">
+                    <div className="mt-3 pt-3 border-t border-border/50 flex items-center justify-between gap-3 text-[11px]">
                       <span className="text-muted-foreground">Confidence</span>
                       <div className="flex items-center gap-1.5">
                         <div className="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
@@ -75,7 +74,7 @@ export function ActionsList({ loading, data }: { loading: boolean; data?: Climat
                 );
               })}
             </div>
-          </ScrollArea>
+          </div>
         ) : (
           <div className="p-5 text-center text-muted-foreground text-sm bg-muted/20 mx-5 rounded-md">
             No recommended actions at this time.
